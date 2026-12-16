@@ -1,13 +1,14 @@
 # Vibecoding — Unified Generation Rules (database allowed)
 
-**Status:** proposal. This is a variant of the WebForge AI unified rules (baseline: multi-user build MU-13.2) that allows a relational database alongside JSON files.
+**Status:** proposal. This is a variant of the WebForge AI unified rules that allows a relational database alongside JSON files.
 
 How to read this document:
 
 - **🆕** = new compared to the current prompts (includes the security proposal: XSS, CSRF, login, uploads, mail).
 - **🗄️** = added or changed to allow databases.
 - **[P]** = the platform already enforces it with a deterministic check, outside the prompts.
-- **[L]** = implemented by the standard library `api/_lib.php`. **[L+]** = must be added to the library for this variant.
+- **[L]** = implemented by the standard library `api/_lib.php`. 
+- **[L+]** = must be added to the library for this variant.
 
 ---
 
@@ -375,4 +376,5 @@ How to read this document:
 | `throttle($key, $max, $window)` | Generic rate limit (login, mail, AI calls), in the database or JSON |
 | `send_security_headers()` | nosniff, Referrer-Policy, X-Frame-Options |
 
-> Key principle: the more a rule can be enforced by the library or a platform check, the less it depends on the model remembering it. For databases this matters even more: one interpolated query is enough for an SQL injection, so `db_*` helpers plus a check against SQL concatenation must make the unsafe path harder than the safe one.
+> Key principle: the more a rule can be enforced by the library or a platform check, the less it depends on the model remembering it. 
+For databases this matters even more: one interpolated query is enough for an SQL injection, so `db_*` helpers plus a check against SQL concatenation must make the unsafe path harder than the safe one.
